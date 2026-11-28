@@ -7,8 +7,7 @@ from flask import Flask, abort, render_template, request, redirect, url_for, ses
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "kunci-dev-warung-kita-ganti-saat-deploy")
-DB = Path(__file__).resolve().parent / "toko.db"
-
+DB = Path("/tmp") / "toko.db"
 # Daftar produk. Ubah sesuai kebutuhan Anda.
 PRODUK = [
     {"id": 1, "nama": "Kopi Robusta 250 g", "harga": 45000, "ikon": "☕", "kategori": "Minuman", "info": "Sangrai medium, aroma pekat."},
