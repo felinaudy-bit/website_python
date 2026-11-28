@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block judul %}Pesanan diterima | Warung Kita{% endblock %}
+{% block isi %}
+<section class="success-card"><div class="success-icon">✓</div><span class="eyebrow">PESANAN BERHASIL DIBUAT</span><h1>Terima kasih sudah<br>berbelanja<span>!</span></h1><p>Pesanan <strong>#{{ oid }}</strong> sudah kami terima. Simpan nomor pesanan ini untuk memudahkan konfirmasi.</p><div class="order-number"><span>Nomor pesanan</span><strong>#{{ oid }}</strong></div><p class="success-note">Tim Warung Kita akan menghubungi nomor telepon yang kamu cantumkan untuk konfirmasi pembayaran dan pengiriman.</p><a class="button button-dark" href="{{ url_for('beranda') }}">Kembali ke beranda <span>→</span></a></section>
+{% endblock %}

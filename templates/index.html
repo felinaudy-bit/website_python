@@ -1,0 +1,33 @@
+index.html                                                                                                                                                        {% extends "base.html" %}
+{% block isi %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> PILIHAN TERBAIK UNTUKMU</span>
+    <h1>Belanja kebutuhan<br><em>jadi lebih mudah.</em></h1>
+    <p>Temukan aneka produk pilihan untuk menemani hari-harimu. Praktis, nyaman, dan tinggal pesan dari rumah.</p>
+    <a class="button button-light" href="#produk">Mulai belanja <span>→</span></a>
+    <div class="hero-note"><span class="avatar-stack"><i>☕</i><i>🍯</i><i>🍌</i></span><span><strong>Produk pilihan</strong><small>Untuk kebutuhan sehari-hari</small></span></div>
+  </div>
+  <div class="hero-art" aria-label="Ilustrasi produk pilihan"><div class="art-circle"></div><div class="art-card art-card-main"><span>☕</span><b>Kopi pilihan</b><small>Rasa yang bikin semangat</small></div><div class="art-card art-card-top"><span>🍯</span><b>Manis alami</b></div><div class="art-card art-card-bottom"><span>🍌</span><b>Camilan favorit</b></div><div class="sparkle sparkle-one">✳️</div><div class="sparkle sparkle-two">✦</div></div>
+  <div class="hero-index">01 <span></span> 03</div>
+</section>
+<section class="benefits" id="keunggulan">
+  <div class="benefit"><span>🚚</span><div><b>Praktis dipesan</b><small>Pesan dari mana saja</small></div></div>
+  <div class="benefit"><span>🌿</span><div><b>Produk pilihan</b><small>Kualitas jadi prioritas</small></div></div>
+  <div class="benefit"><span>💬</span><div><b>Layanan ramah</b><small>Siap bantu pesananmu</small></div></div>
+</section>
+<section class="products-section" id="produk">
+  <div class="section-heading"><div><span class="eyebrow">KATALOG WARUNG KITA</span><h2>Temukan favoritmu<span>.</span></h2><p>Pilihan sederhana untuk kebutuhan yang istimewa.</p></div><span class="product-count">{{ produk|length }} produk tersedia</span></div>
+  <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchProduct" type="search" placeholder="Cari produk favoritmu..." aria-label="Cari produk"></label><div class="toolbar-right"><div class="category-filters" aria-label="Filter kategori"><button class="filter-chip active" data-category="Semua" type="button">Semua</button><button class="filter-chip" data-category="Minuman" type="button">Minuman</button><button class="filter-chip" data-category="Makanan" type="button">Makanan</button></div><select id="sortProduct" class="sort-select" aria-label="Urutkan produk"><option value="default">Urutkan</option><option value="low">Harga terendah</option><option value="high">Harga tertinggi</option><option value="name">Nama A–Z</option></select></div></div>
+  <div class="product-grid" id="productGrid">
+    {% for p in produk %}
+    <article class="product-card" data-name="{{ p.nama|lower }}" data-category="{{ p.kategori }}" data-price="{{ p.harga }}">
+      <div class="product-visual visual-{{ loop.index }}"><span class="product-emoji" aria-hidden="true">{{ p.ikon }}</span>{% if loop.index == 1 %}<span class="product-tag">BEST SELLER</span>{% elif loop.index == 3 %}<span class="product-tag tag-warm">FAVORIT</span>{% endif %}<button class="quick-view" type="button" aria-label="Lihat {{ p.nama }}" data-info="{{ p.info }}">↗️</button></div>
+      <div class="product-info"><span class="product-category">{{ p.kategori }}</span><h3>{{ p.nama }}</h3><p>{{ p.info }}</p><div class="product-bottom"><div><strong>{{ p.harga | rupiah }}</strong><small> / produk</small></div><form method="post" action="{{ url_for('tambah', pid=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="add-button" aria-label="Tambah {{ p.nama }} ke keranjang" title="Tambah ke keranjang">+</button></form></div></div>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="empty-search" id="emptySearch" hidden>Produk tidak ditemukan. Coba kata kunci lain, ya.</p>
+</section>
+<section class="bottom-banner"><div><span class="eyebrow">WAKTUNYA BELANJA</span><h2>Yang kamu butuhkan,<br>ada di Warung Kita.</h2></div><a href="#produk" class="button button-dark">Jelajahi produk <span>→</span></a><span class="banner-deco">✳️</span></section>
+{% endblock %}

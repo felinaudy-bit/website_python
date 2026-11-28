@@ -1,0 +1,34 @@
+base.html                                                                                                                                                        <!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Warung Kita — pilihan kebutuhan dapur dan oleh-oleh berkualitas.">
+  <title>{% block judul %}Warung Kita | Belanja Praktis{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+  <div class="announcement">Belanja lebih praktis, kebutuhan pilihan langsung ke rumahmu ✨</div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('beranda') }}"><span class="brand-mark">W</span><span>warung<span class="brand-accent">kita.</span><small>Belanja mudah, hati senang</small></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="{{ url_for('beranda') }}" class="nav-link">Beranda</a>
+      <a href="{{ url_for('beranda') }}#produk" class="nav-link">Produk</a>
+      <a href="{{ url_for('beranda') }}#keunggulan" class="nav-link">Keunggulan</a>
+    </nav>
+    <a class="cart-link" href="{{ url_for('keranjang') }}"><span aria-hidden="true">🛒</span><span>Keranjang</span><b>{{ jumlah_keranjang }}</b></a>
+  </header>
+  <main class="page-shell">
+    {% with pesan_list = get_flashed_messages() %}
+      {% if pesan_list %}<div class="flash-wrap">{% for pesan in pesan_list %}<p class="notif" role="status">✓ {{ pesan }}</p>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block isi %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner"><a class="brand footer-brand" href="{{ url_for('beranda') }}"><span class="brand-mark">W</span><span>warung<span class="brand-accent">kita.</span><small>Belanja mudah, hati senang</small></span></a><p>Teman belanja kebutuhan pilihan setiap hari.</p><span>© 2026 Warung Kita. Dibuat dengan ❤️</span></div>
+  </footer>
+<script src="/script.js" defer></script></body>
+</html>
